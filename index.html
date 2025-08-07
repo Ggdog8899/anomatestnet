@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anoma — Made by Chanuka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+    }
+    .logo {
+      width: 100px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 90%;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #302b63;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #4b44aa;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #888;
+    }
+    .submitted-text {
+      margin-top: 20px;
+      color: green;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .confirmation {
+      margin-top: 10px;
+      color: #4CAF50;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Make sure logo.jpg is in the same folder -->
+    <img src="logo.jpg" alt="Anoma Logo" class="logo" />
+    <h2>Anoma means community</h2>
+    <p>Why are you excited about the Anoma project?</p>
+    <input type="text" id="thoughtInput" placeholder="Type your reason..." />
+    <br />
+    <button id="submitBtn">Submit</button>
+    <div id="confirmation" class="confirmation" style="display:none;">Submitted!</div>
+    <div id="submittedThought" class="submitted-text"></div>
+    <div class="footer">Made by Chanuka</div>
+  </div>
+
+  <script>
+    const submitBtn = document.getElementById('submitBtn');
+    const thoughtInput = document.getElementById('thoughtInput');
+    const confirmation = document.getElementById('confirmation');
+    const submittedThought = document.getElementById('submittedThought');
+
+    submitBtn.addEventListener('click', () => {
+      const thought = thoughtInput.value.trim();
+      if(thought) {
+        submittedThought.textContent = thought;
+        confirmation.style.display = 'block';
+        thoughtInput.value = '';
+      } else {
+        confirmation.style.display = 'none';
+        submittedThought.textContent = '';
+        alert('Please enter your reason before submitting.');
+      }
+    });
+  </script>
+</body>
+</html>
